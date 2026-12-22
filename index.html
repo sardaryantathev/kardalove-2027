@@ -405,6 +405,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 }
 #robot,#robot h2{color:#fff}
 #tech{background:linear-gradient(165deg,#0a4a5a,#06333f 70%)}
+
+/* brand integration */
+.nlogo{height:38px;width:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.logo i{display:inline-block}
+.goose{position:absolute;right:-26px;bottom:-34px;width:270px;z-index:4;transform-origin:50% 95%;filter:drop-shadow(0 22px 22px rgba(0,0,0,.4));animation:sway 5.5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg) translateY(-10px)}}
+.whead{display:grid;grid-template-columns:1fr minmax(260px,460px);gap:40px;align-items:center}
+.whead .scene{width:100%;height:auto;filter:drop-shadow(0 26px 30px rgba(0,0,0,.35));animation:float 7s ease-in-out infinite}
+.whead .scene.lounge{border-radius:26px;box-shadow:0 26px 50px -22px rgba(0,0,0,.6)}
+@media(max-width:900px){.whead{grid-template-columns:1fr}.whead .scene{max-width:420px;margin:0 auto}.goose{width:200px;right:-6px}}
+.tile .shelf{width:100%;height:auto;margin-top:16px;border-radius:12px;transition:transform .5s}
+.tile:hover .shelf{transform:scale(1.06) rotate(-1.5deg)}
+.mkt .wm{position:absolute;right:6%;top:50px;width:190px;opacity:.22;filter:saturate(1.1);animation:float 9s ease-in-out infinite;pointer-events:none}
+@media(max-width:700px){.mkt .wm{width:110px;right:4%}}
+.lock{display:flex;width:max-content;max-width:100%;margin:0 auto 22px;align-items:center;gap:18px;background:#fff;padding:12px 24px;border-radius:99px;box-shadow:0 18px 40px -20px rgba(4,37,46,.5);font-weight:800;font-size:22px;color:var(--teal)}
+.lock b{color:var(--sun2)}.lock i{width:2px;height:34px;background:var(--line)}.lock img{height:46px;width:auto}
+.goose2{position:absolute;left:3%;bottom:-6px;width:250px;transform-origin:50% 95%;animation:sway 6s ease-in-out infinite;z-index:1}
+@media(max-width:1100px){.goose2{display:none}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .rv{opacity:1;transform:none}
@@ -417,7 +435,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <nav id="nav">
   <div class="wrap">
-    <a class="logo" href="#top"><span>Կարդա<b>Love</b></span><i>× Martin Star</i></a>
+    <a class="logo" href="#top"><span>Կարդա<b>Love</b></span><i>×</i><img class="nlogo" src="img/logo.webp" alt="Մարտին Սթար"></a>
     <div class="links">
       <a href="#format">Ձևաչափ</a><a href="#robot">Ռոբոտ</a><a href="#growth">Աճ</a><a href="#why">Ինչու՞ Martin Star</a><a href="#tech">Տեխնոլոգիա</a><a href="#budget">Բյուջե</a><a href="#package">Փաթեթ</a><a href="#results">Արդյունքներ</a>
     </div>
@@ -450,7 +468,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <div class="c">5</div>
       </div>
       <div class="ph a"><img src="img/atrium.jpg" alt="Էլիտ Պլազայի ատրիումը ԿարդաLove փառատոնի ժամանակ"></div>
-      <div class="ph b"><img src="img/hero.jpg" alt="Գրքային տաղավարներ և այցելուներ"></div>
+      <img class="goose" src="img/goose.webp" alt="Մարտին Սթարի սագը՝ գրքերով ու դրոշով">
       <div class="float-card"><strong>15,000+</strong><small>այցելու 2027-ին</small></div>
     </div>
   </div>
@@ -562,11 +580,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <!-- WHY -->
 <section class="why dark" id="why">
   <div class="wrap">
-    <span class="eyebrow rv">Ռազմավարական համընկնում</span>
-    <h2 class="rv">Ինչու՞ հենց ՄԱՐՏԻՆ ՍԹԱՐ-ը</h2>
+    <div class="whead"><div><span class="eyebrow rv">Ռազմավարական համընկնում</span>
+    <h2 class="rv">Ինչու՞ հենց ՄԱՐՏԻՆ ՍԹԱՐ-ը</h2></div><img class="scene rv" style="--d:.15s" src="img/scene.webp" alt="Մարտին Սթարի սագը և երեխաները գրադարանում"></div>
     <div class="grid4">
       <div class="tile rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h5"/></svg></div><h3>Կրթություն և գրագիտություն</h3><p>Համատեղ միջոցառումներ արտադրությանն առնչվող կարևոր փորձառության մասին՝ փաթեթավորման գործընթացի պրակտիկ ցուցադրությամբ։</p></div>
-      <div class="tile rv" style="--d:.1s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg></div><h3>Համեղ գրադարան</h3><p>Առանձնացված տաղավար Martin Star-ի արտադրանքով. ապրանքի հետ՝ զեղչեր գրքերի համար։</p></div>
+      <div class="tile rv" style="--d:.1s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg></div><h3>Համեղ գրադարան</h3><p>Առանձնացված տաղավար Martin Star-ի արտադրանքով. ապրանքի հետ՝ զեղչեր գրքերի համար։</p><img class="shelf" src="img/shelf.webp" alt="Գրադարակ՝ Martin Star-ի արտադրանքով և գրքերով" loading="lazy"></div>
       <div class="tile rv" style="--d:.2s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6L12 16.4 6.6 19.4l1.3-6L3.400 9.300l6-.7z"/></svg></div><h3>Իմ երազանքը</h3><p>Մանկական տաղավարներում «Երազանքի պատի» վրա երեխաները գրում են ցանկալի գիրքը. օրվա վերջում ընկերությունը կատարում է մի քանի ցանկություն։</p></div>
       <div class="tile rv" style="--d:.3s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg></div><h3>Սոցիալական պատասխանատվություն</h3><p>ՄԱՐՏԻՆ ՍԹԱՐԻ աջակցությամբ փառատոնը դառնում է կրթական մեծ հարթակ տարբեր տարիքային խմբերի համար։</p></div>
     </div>
@@ -628,6 +646,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <!-- MARKETING -->
 <section class="mkt" id="marketing">
+  <img class="wm" src="img/logo.webp" alt="" aria-hidden="true">
   <div class="wrap">
     <span class="eyebrow rv">Մարքեթինգային մասշտաբայնացում</span>
     <h2 class="rv">Բյուջե, թիրախային ալիքներ, չափելի արդյունք</h2>
@@ -686,8 +705,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <!-- ACTIVATIONS -->
 <section class="act dark" id="activations">
   <div class="wrap">
-    <span class="eyebrow rv">Հատուկ activation-ներ</span>
-    <h2 class="rv">Գլխավոր հովանավորի ներկայությունը դարձնել օգտակար, հիշվող և կիսվող</h2>
+    <div class="whead"><div><span class="eyebrow rv">Հատուկ activation-ներ</span>
+    <h2 class="rv">Գլխավոր հովանավորի ներկայությունը դարձնել օգտակար, հիշվող և կիսվող</h2></div><img class="scene lounge rv" style="--d:.15s" src="img/lounge.webp" alt="Մարտին Սթարի սագը կարդում է գիրք" loading="lazy"></div>
     <div class="ag">
       <div class="a rv"><div class="ring"><span>1</span></div><div><h3>Միլիոն գրքատեր՝ հատուկ եզրափակիչ</h3><p>Բրենդավորված խաղային ֆինալ, մրցանակներ և բարձր տարածելիություն։</p></div></div>
       <div class="a rv" style="--d:.08s"><div class="ring"><span>2</span></div><div><h3>Reader's Club</h3><p>Փառատոնային QR-գրանցում՝ հետագայում ընթերցանության ակումբի ձևավորմամբ։</p></div></div>
@@ -738,9 +757,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <!-- CTA -->
 <section class="final" id="contact">
+  <img class="goose2" src="img/goose.webp" alt="" aria-hidden="true">
   <span class="blob" style="width:300px;height:300px;left:-80px;top:-60px"></span>
   <span class="blob" style="width:200px;height:200px;right:6%;bottom:-50px;animation-delay:-4s"></span>
   <div class="wrap" style="position:relative">
+    <div class="lock rv"><span>Կարդա<b>Love</b></span><i></i><img src="img/logo.webp" alt="Մարտին Սթար"></div>
     <span class="eyebrow" style="color:var(--deep)">Շնորհակալություն</span>
     <h2 class="rv">Եկեք 2027-ին միասին ստեղծենք ԿարդաLove-ի նոր նշաձողը</h2>
     <p class="rv">Գլխավոր հովանավորությունը ընկերությունը տալիս է հնարավորություն դառնալու ոչ միայն փառատոնի աջակից, այլ ընթերցանության, կրթության և մշակութային նոր փորձառության ամենաազդեցիկ ներկայացուցիչ։</p>
@@ -750,7 +771,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     </div>
   </div>
 </section>
-<footer><div class="wrap"><span>ԿարդաLove 2027 × Martin Star</span><span>Փետրվարի 19–21 · Խորենացի 15, Էլիտ Պլազա</span></div></footer>
+<footer><div class="wrap"><span style="display:flex;align-items:center;gap:10px"><img src="img/logo.webp" alt="" style="height:30px">ԿարդաLove 2027 × Martin Star</span><span>Փետրվարի 19–21 · Խորենացի 15, Էլիտ Պլազա</span></div></footer>
 
 <script>
 document.body.classList.remove('no-js');
