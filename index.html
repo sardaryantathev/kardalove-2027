@@ -322,6 +322,89 @@ svg text{font-family:inherit}
 footer{background:var(--ink);color:#8fb0b8;padding:34px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
+/* ---------- ROBOT SECTION ---------- */
+#robot{position:relative;padding:120px 0 130px;overflow:hidden;background:
+  radial-gradient(900px 560px at 50% 62%,rgba(63,224,255,.16),transparent 65%),
+  radial-gradient(700px 400px at 90% 0,#0e6a80 0,transparent 60%),var(--deep)}
+#robot::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.2px);background-size:34px 34px;mask-image:radial-gradient(ellipse at 50% 55%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 55%,#000 20%,transparent 75%)}
+#robot .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--sun)}
+#robot .eyebrow::before{content:"";width:34px;height:3px;background:var(--sun2);border-radius:3px}
+#robot .head{text-align:center;position:relative;z-index:3;margin-bottom:30px}
+#robot .head .eyebrow{justify-content:center}
+#robot .head h2{font-family:'Noto Serif Armenian',serif;font-weight:800;font-size:clamp(34px,5.4vw,70px);line-height:1.1;margin:16px auto 0;max-width:900px;letter-spacing:-.01em}
+#robot .head h2 em{font-style:normal;color:var(--sun);position:relative;white-space:nowrap}
+#robot .head h2 em svg{position:absolute;left:0;bottom:-10px;width:100%;height:14px}
+#robot .head h2 em path{stroke-dasharray:400;stroke-dashoffset:400}
+#robot .head.in h2 em path{animation:draw 1.4s .5s forwards ease-out}
+@keyframes draw{to{stroke-dashoffset:0}}
+#robot .stage{position:relative;display:grid;grid-template-columns:1fr minmax(300px,380px) 1fr;gap:0 70px;align-items:center;min-height:720px;z-index:2}
+#robot .col{display:grid;gap:46px}
+#robot .col.l{justify-items:end}
+/* floating books */
+#robot .fl{position:absolute;z-index:1;opacity:0;pointer-events:none;animation:rise 14s linear infinite}
+#robot .fl svg{width:100%;height:100%;fill:none;stroke:var(--sun);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes rise{0%{transform:translateY(40px) rotate(-8deg);opacity:0}15%{opacity:.5}85%{opacity:.5}100%{transform:translateY(-420px) rotate(14deg);opacity:0}}
+/* robot centre */
+#robot .rhero{position:relative;height:700px;display:grid;place-items:end center}
+#robot .ring{position:absolute;left:50%;top:48%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 55%,rgba(63,224,255,.55) 78%,transparent 100%);
+  -webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 64.5%,transparent 65.5%);mask:radial-gradient(circle,transparent 62%,#000 63%,#000 64.5%,transparent 65.5%);animation:spin 9s linear infinite}
+#robot .ring.r2{width:660px;height:660px;margin:-330px 0 0 -330px;animation-duration:16s;animation-direction:reverse;opacity:.55;
+  background:conic-gradient(from 0deg,transparent 0 60%,rgba(255,210,63,.7) 85%,transparent 100%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#robot .halo{position:absolute;left:50%;top:46%;width:380px;height:380px;margin:-190px 0 0 -190px;border-radius:50%;background:radial-gradient(circle,rgba(63,224,255,.32),transparent 68%);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.18);opacity:.7}}
+#robot .plat{position:absolute;bottom:-14px;left:50%;width:360px;height:70px;margin-left:-180px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(63,224,255,.55),rgba(63,224,255,.05) 62%,transparent 70%);border:1.5px solid rgba(63,224,255,.5);animation:pl 3.2s ease-in-out infinite}
+#robot .plat.p2{width:250px;height:46px;margin-left:-125px;bottom:-2px;border-color:rgba(255,210,63,.7);background:none;animation-delay:-1.6s}
+@keyframes pl{50%{transform:scale(1.08);opacity:.65}}
+#robot .bot{position:relative;z-index:2;height:640px;width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+#robot .scan{position:absolute;z-index:3;left:50%;width:300px;margin-left:-150px;height:3px;top:8%;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 18px 4px rgba(63,224,255,.7);animation:scan 4.5s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes scan{0%,100%{top:8%;opacity:0}10%,90%{opacity:1}50%{top:88%}}
+#robot .eye{position:absolute;z-index:3;left:50%;top:12%;width:70px;height:70px;margin-left:-35px;border-radius:50%;border:2px solid var(--cyan);animation:ping 2.8s ease-out infinite;opacity:0}
+#robot .eye.e2{animation-delay:1.4s}
+@keyframes ping{0%{transform:scale(.5);opacity:.9}100%{transform:scale(3.6);opacity:0}}
+#robot .tag{position:absolute;z-index:4;left:50%;bottom:-62px;transform:translateX(-50%);background:var(--sun);color:var(--ink);font-weight:800;font-size:15px;padding:10px 22px;border-radius:99px;white-space:nowrap;box-shadow:0 14px 30px -10px rgba(255,210,63,.6)}
+/* cards */
+#robot .rcard{position:relative;width:min(100%,360px);background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);border-radius:24px;padding:26px 26px 26px 26px;backdrop-filter:blur(8px);cursor:default;transition:transform .4s,background .4s,border-color .4s,box-shadow .4s;
+  opacity:0;transform:translateX(var(--fx,-40px))}
+#robot .col.r .rcard{--fx:40px}
+#robot .in .rcard{opacity:1;transform:none;transition:opacity .8s var(--d,0s),transform .8s var(--d,0s) cubic-bezier(.2,.8,.2,1),background .4s,border-color .4s,box-shadow .4s}
+#robot .rcard.on,#robot .rcard:hover{background:rgba(255,210,63,.14);border-color:var(--sun);box-shadow:0 24px 50px -24px rgba(255,210,63,.55);transform:translateY(-6px) scale(1.03)}
+#robot .rcard .rn{position:absolute;top:14px;right:20px;font-family:'Noto Serif Armenian',serif;font-weight:800;font-size:46px;line-height:1;color:#fff;opacity:.09}
+#robot .ric{width:60px;height:60px;border-radius:18px;background:var(--sun);display:grid;place-items:center;margin-bottom:18px;transition:.4s}
+#robot .ric svg{width:32px;height:32px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#robot .rcard.on .ric,#robot .rcard:hover .ric{transform:rotate(-8deg) scale(1.1)}
+#robot .rcard p{font-size:19px;font-weight:700;line-height:1.35}
+/* connector */
+#robot .rcard::after{content:"";position:absolute;top:50%;width:70px;height:3px;margin-top:-1.5px;background:repeating-linear-gradient(90deg,var(--cyan) 0 8px,transparent 8px 16px);background-size:16px 3px;animation:flow 1s linear infinite;opacity:.45;transition:.4s}
+#robot .col.l .rcard::after{left:100%}
+#robot .col.r .rcard::after{right:100%;animation-direction:reverse}
+#robot .rcard.on::after,#robot .rcard:hover::after{opacity:1;background:repeating-linear-gradient(90deg,var(--sun) 0 8px,transparent 8px 16px)}
+@keyframes flow{to{background-position:16px 0}}
+#robot .rcard::before{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(63,224,255,.7);animation:dotp 2s infinite}
+#robot .col.l .rcard::before{left:calc(100% + 70px)}
+#robot .col.r .rcard::before{right:calc(100% + 70px)}
+@keyframes dotp{70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
+#robot .foot{position:relative;z-index:3;text-align:center;margin-top:96px;color:#b9d3da;font-size:15px}
+@media(max-width:1040px){#robot .stage{grid-template-columns:1fr;gap:30px;min-height:0}
+#robot .rhero{order:-1;height:560px;margin-bottom:56px}
+#robot .bot{height:500px}
+#robot .ring{width:440px;height:440px;margin:-220px 0 0 -220px}
+#robot .ring.r2{width:520px;height:520px;margin:-260px 0 0 -260px}
+#robot .col{gap:18px}
+#robot .col.l{justify-items:stretch}
+#robot .col .rcard{width:100%}
+#robot .rcard::after,#robot .rcard::before{display:none}
+#robot .foot{margin-top:70px}
+}
+@media(prefers-reduced-motion:reduce){#robot *,#robot *::before,#robot *::after{animation:none!important}
+#robot .rcard,#robot .in .rcard{opacity:1;transform:none}
+#robot .head h2 em path{stroke-dashoffset:0}
+}
+#robot,#robot h2{color:#fff}
+#tech{background:linear-gradient(165deg,#0a4a5a,#06333f 70%)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .rv{opacity:1;transform:none}
@@ -336,7 +419,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <a class="logo" href="#top"><span>Կարդա<b>Love</b></span><i>× Martin Star</i></a>
     <div class="links">
-      <a href="#growth">Աճ</a><a href="#why">Ինչու՞ Martin Star</a><a href="#format">Ձևաչափ</a><a href="#tech">Տեխնոլոգիա</a><a href="#budget">Բյուջե</a><a href="#package">Փաթեթ</a><a href="#results">Արդյունքներ</a>
+      <a href="#format">Ձևաչափ</a><a href="#robot">Ռոբոտ</a><a href="#growth">Աճ</a><a href="#why">Ինչու՞ Martin Star</a><a href="#tech">Տեխնոլոգիա</a><a href="#budget">Բյուջե</a><a href="#package">Փաթեթ</a><a href="#results">Արդյունքներ</a>
     </div>
     <a class="btn sun" href="#contact">Կապ</a>
   </div>
@@ -385,6 +468,65 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="stat"><b><span data-n="2">0</span></b><span>հարկ՝ գրքեր և ակտիվություններ</span></div>
 </div></div>
 
+<!-- FORMAT -->
+<section class="format" id="format">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow rv">Փառատոնի ձևաչափը</span>
+      <h2 class="rv">Հինգ ուղղություն մեկ հարկի տակ</h2>
+      <div class="steps">
+        <div class="step rv"><i>01</i><div><h3>Գրքի տոնավաճառ՝ Գրքի քաղաք</h3><p>Ընդարձակ, լուսավոր և թեմատիկ տաղավարներով ներկայացված գրքեր։</p></div></div>
+        <div class="step rv" style="--d:.05s"><i>02</i><div><h3>Ինտելեկտուալ ժամանց</h3><p>Խաղեր, բաթլներ, մրցաշարեր և ինտերակտիվ ձևաչափեր։</p></div></div>
+        <div class="step rv" style="--d:.1s"><i>03</i><div><h3>Փորձառությունների միջանցք</h3><p>AI/ԱԲ փորձառություններ, գրքի տպագրություն տեղում, հեռախոսազանգեր գրողների հետ, կույր հանդիպումներ։</p></div></div>
+        <div class="step rv" style="--d:.15s"><i>04</i><div><h3>Մշակույթն ու արվեստը՝ գրքի կողքին</h3><p>Դերասաններ, արտիստներ, գրողներ և գրականագետներ՝ ելույթներ և շնորհանդեսներ։</p></div></div>
+        <div class="step rv" style="--d:.2s"><i>05</i><div><h3>Թատերական ներկայացումներ</h3><p>Թատերական ընթերցումներ, տիկնիկային ներկայացում։</p></div></div>
+      </div>
+    </div>
+    <div class="mosaic rv" style="--d:.2s">
+      <div><img src="img/tech1.jpg" alt="Գրքային անկյուն՝ բազկաթոռով" loading="lazy"></div>
+      <div><img src="img/tech2.jpg" alt="Հանգստի զոնա գրադարակի կողքին" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROBOT -->
+<section class="robot" id="robot">
+  <!-- floating book glyphs -->
+  <span class="fl" style="left:6%;bottom:8%;width:46px;height:46px;animation-delay:0s"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg></span>
+  <span class="fl" style="left:18%;bottom:2%;width:30px;height:30px;animation-delay:-5s"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6L12 16.400 6.600 19.400l1.300-6L3.400 9.300l6-.7z"/></svg></span>
+  <span class="fl" style="left:34%;bottom:0;width:38px;height:38px;animation-delay:-9s"><svg viewBox="0 0 24 24"><path d="M2 6c3-1.500 6-1.500 10 1 4-2.500 7-2.500 10-1v13c-3-1.500-6-1.500-10 1-4-2.500-7-2.500-10-1z"/><path d="M12 7v13"/></svg></span>
+  <span class="fl" style="left:62%;bottom:4%;width:34px;height:34px;animation-delay:-3s"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg></span>
+  <span class="fl" style="left:78%;bottom:0;width:44px;height:44px;animation-delay:-7s"><svg viewBox="0 0 24 24"><path d="M2 6c3-1.500 6-1.500 10 1 4-2.500 7-2.500 10-1v13c-3-1.500-6-1.500-10 1-4-2.500-7-2.500-10-1z"/><path d="M12 7v13"/></svg></span>
+  <span class="fl" style="left:92%;bottom:6%;width:28px;height:28px;animation-delay:-11s"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6L12 16.400 6.600 19.400l1.300-6L3.400 9.300l6-.7z"/></svg></span>
+
+  <div class="wrap">
+    <div class="head" id="rbHead">
+      <span class="eyebrow">ԿԱՐԴԱLOVE 2027</span>
+      <h2>Անիմա Ռոբոտը ԿարդաLove <em>փառատոնին<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C60 2, 120 13, 180 6 S270 4, 297 8" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round"/></svg></em></h2>
+    </div>
+
+    <div class="stage" id="rbStage">
+      <div class="col l">
+        <div class="rcard" style="--d:.2s"><span class="rn">01</span><div class="ric"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h5"/></svg></div><p>Այցելուներին գրքեր է խորհուրդ տալու</p></div>
+        <div class="rcard" style="--d:.4s"><span class="rn">02</span><div class="ric"><svg viewBox="0 0 24 24"><path d="M2 6c3-1.500 6-1.500 10 1 4-2.500 7-2.500 10-1v13c-3-1.500-6-1.500-10 1-4-2.500-7-2.500-10-1z"/><path d="M12 7v13"/></svg></div><p>Հեքիաթ է ընթերցելու երեխաների համար</p></div>
+      </div>
+
+      <div class="rhero">
+        <div class="halo"></div><div class="ring"></div><div class="ring r2"></div>
+        <div class="plat"></div><div class="plat p2"></div>
+        <span class="eye"></span><span class="eye e2"></span>
+        <img class="bot" src="img/robot.webp" alt="Անիմա ռոբոտը">
+        <span class="scan"></span>
+        <span class="tag">Անիմա Ռոբոտ</span>
+      </div>
+
+      <div class="col r">
+        <div class="rcard" style="--d:.3s"><span class="rn">03</span><div class="ric"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.800 7L4 20l1.200-4.400A8 8 0 1 1 21 12z"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 .9-1 1.700M12 16.500h.01"/></svg></div><p>Պատասխանելու է մարդկանց հարցերին</p></div>
+        <div class="rcard" style="--d:.5s"><span class="rn">04</span><div class="ric"><svg viewBox="0 0 24 24"><path d="M3 9l1.500-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg></div><p>Ներկայանալու է հովանավորի տաղավարում</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- GROWTH -->
 <section class="growth" id="growth">
   <div class="wrap">
@@ -428,58 +570,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div class="tile rv" style="--d:.2s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6L12 16.4 6.6 19.4l1.3-6L3.400 9.300l6-.7z"/></svg></div><h3>Իմ երազանքը</h3><p>Մանկական տաղավարներում «Երազանքի պատի» վրա երեխաները գրում են ցանկալի գիրքը. օրվա վերջում ընկերությունը կատարում է մի քանի ցանկություն։</p></div>
       <div class="tile rv" style="--d:.3s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg></div><h3>Սոցիալական պատասխանատվություն</h3><p>ՄԱՐՏԻՆ ՍԹԱՐԻ աջակցությամբ փառատոնը դառնում է կրթական մեծ հարթակ տարբեր տարիքային խմբերի համար։</p></div>
     </div>
-  </div>
-</section>
-
-<!-- FORMAT -->
-<section class="format" id="format">
-  <div class="wrap split">
-    <div>
-      <span class="eyebrow rv">Փառատոնի ձևաչափը</span>
-      <h2 class="rv">Հինգ ուղղություն մեկ հարկի տակ</h2>
-      <div class="steps">
-        <div class="step rv"><i>01</i><div><h3>Գրքի տոնավաճառ՝ Գրքի քաղաք</h3><p>Ընդարձակ, լուսավոր և թեմատիկ տաղավարներով ներկայացված գրքեր։</p></div></div>
-        <div class="step rv" style="--d:.05s"><i>02</i><div><h3>Ինտելեկտուալ ժամանց</h3><p>Խաղեր, բաթլներ, մրցաշարեր և ինտերակտիվ ձևաչափեր։</p></div></div>
-        <div class="step rv" style="--d:.1s"><i>03</i><div><h3>Փորձառությունների միջանցք</h3><p>AI/ԱԲ փորձառություններ, գրքի տպագրություն տեղում, հեռախոսազանգեր գրողների հետ, կույր հանդիպումներ։</p></div></div>
-        <div class="step rv" style="--d:.15s"><i>04</i><div><h3>Մշակույթն ու արվեստը՝ գրքի կողքին</h3><p>Դերասաններ, արտիստներ, գրողներ և գրականագետներ՝ ելույթներ և շնորհանդեսներ։</p></div></div>
-        <div class="step rv" style="--d:.2s"><i>05</i><div><h3>Թատերական ներկայացումներ</h3><p>Թատերական ընթերցումներ, տիկնիկային ներկայացում։</p></div></div>
-      </div>
-    </div>
-    <div class="mosaic rv" style="--d:.2s">
-      <div><img src="img/tech1.jpg" alt="Գրքային անկյուն՝ բազկաթոռով" loading="lazy"></div>
-      <div><img src="img/tech2.jpg" alt="Հանգստի զոնա գրադարակի կողքին" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<!-- KPI -->
-<section class="kpi" id="kpi">
-  <div class="wrap">
-    <span class="eyebrow rv">2027 · Աճի KPI</span>
-    <h2 class="rv">Մասշտաբայնություն, կազմակերպչական որակ և իմիջային բարձրացում</h2>
-    <div class="kgrid">
-      <div class="k rv"><span class="n">01</span><h3>Մասշտաբ</h3><p>Ընդարձակ գրքային տաղավարներ առաջին հարկում։</p></div>
-      <div class="k rv" style="--d:.08s"><span class="n">02</span><h3>Միջավայր</h3><p>Գրավիչ դիզայն, հարմարավետություն և ստեղծարարություն մեկ հարթակում։</p></div>
-      <div class="k rv" style="--d:.16s"><span class="n">03</span><h3>Բովանդակություն</h3><p>Խաղային և մրցակցային միջավայր, նորարարական փորձառություն։</p></div>
-      <div class="k rv"><span class="n">04</span><h3>Մարքեթինգ</h3><p>Ինֆլուենսերներ, UGC, ԶԼՄ-ներ, թիրախային արշավներ։</p></div>
-      <div class="k rv" style="--d:.08s"><span class="n">05</span><h3>Թիմային ռեսուրս</h3><p>Նախապատրաստական աշխատանքների վաղ մեկնարկ և հստակ դերաբաշխում։</p></div>
-      <div class="k rv" style="--d:.16s"><span class="n">06</span><h3>Իմիջային մակարդակ</h3><p>Փառատոնի ընկալումը որպես քաղաքի ֆավորիտ մշակութային միջավայր։</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- FLOORS -->
-<section class="floors" id="space">
-  <div class="wrap">
-    <span class="eyebrow rv">Տարածքային կոնցեպտ</span>
-    <h2 class="rv">«Գրքի գնումից» դեպի «գրքային քաղաք»</h2>
-    <div class="stack">
-      <div class="floor f1 rv"><span class="no">1</span><h3>1-ին հարկ</h3><p style="font-weight:700;margin-bottom:14px">Գրքերի վաճառքի մեծացված տաղավարներ</p>
-        <ul><li>Ընդարձակ տարածք</li><li>Ժանրային գրքային տաղավարներ</li><li>Ինտերիերային կրեատիվ լուծումներ</li><li>Պարզ նավիգացիա և տեսանելիություն</li></ul></div>
-      <div class="floor f2 rv" style="--d:.12s"><span class="no">2</span><h3>2-րդ հարկ</h3><p style="font-weight:700;margin-bottom:14px">Ակտիվությունների զոնաներ, միջոցառումների և համերգային սրահներ</p>
-        <div class="chips"><span>նեթվորք</span><span>խաղային</span><span>հեքիաթի</span><span>սուրճի</span><span>բիզնես քննարկման</span><span>հանգստի</span></div></div>
-    </div>
-    <div class="result rv"><b>Միջավայրային արդյունք.</b> գիրքը դառնում է ողջ փորձառություն՝ հեղինակների հետ զրույցներից մինչև խաղային մրցաշարեր ու համերգային ծրագիր։</div>
   </div>
 </section>
 
@@ -740,6 +830,15 @@ $$('.pb,#pbCard,.tier').forEach(el=>io.observe(el));
 // progress fills inside cards that are not .rv wrappers
 const fio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';fio.unobserve(e.target)}}),{threshold:.3});
 $$('.fill').forEach(f=>fio.observe(f));
+
+
+// robot section
+(function(){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('#rbHead,#rbStage').forEach(el=>rio.observe(el));
+const cs=[...document.querySelectorAll('#robot .rcard')],ord=[0,2,1,3].map(i=>cs[i]);let k=0,hv=false;
+cs.forEach(c=>{c.addEventListener('mouseenter',()=>{hv=true;cs.forEach(x=>x.classList.remove('on'))});c.addEventListener('mouseleave',()=>hv=false)});
+if(!rm)setInterval(()=>{if(hv)return;ord.forEach(c=>c.classList.remove('on'));ord[k++%4].classList.add('on')},2600)})();
 
 // matrix phases
 $$('[data-p]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.p;$$('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));
